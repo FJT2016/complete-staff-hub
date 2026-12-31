@@ -1,0 +1,46 @@
+{
+  "summary": "First full run: backend pytest (15 tests, 14 pass) + Playwright UI on desktop 1920 and mobile 390. Working: landing (title/date/venue/3 price links -> ?fare=), booking seat map + total, phone validation toast, booking -> /ticket/<token>?new=1 with code/QR/seats/total, taken seats disabled, 409 race toast with seat map refresh, staff login/wrong pwd/redirect/logout, 401 on all staff APIs, dashboard KPIs + tier table, bookings search/filter/mark paid/unpaid/undo check-in/resend/cancel dialog (keep + confirm)/CSV export, scanner manual admitted/already/invalid/cancelled + NWS:<token> and ticket URL payloads, settings edit+public reflection+capacity guard, messages log page. Managed email: ticket + admin alert emails sent (202 with provider id), resend email works, extra to/html/subject fields ignored. ONLY real failure: Twilio SMS fails for every send with 'Twilio rejected the credentials' (Twilio 401, code 20003).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "Twilio SMS (sms.py send_twilio, used on booking + /api/staff/bookings/{id}/resend)", "issue": "Every SMS fails: Twilio returns 401 code 20003 'Authentication Error - invalid username'. Saved TWILIO_ACCOUNT_SID is 66 characters long (a valid SID is 34: 'AC' + 32 hex) - looks like two values pasted together / wrong value. Auth token length (32) and From number format look OK. Code is fine; the saved key is wrong. Ask user to re-enter the Account SID.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "/api/staff/bookings/{id}/payment, /undo-checkin", "issue": "Allowed on cancelled bookings (UI hides them, API does not check status)."},
+      {"endpoint": "rate_limit / client_ip", "issue": "Uses first X-Forwarded-For value, which the client can spoof, so booking/login rate limits can be bypassed. Use the last trusted proxy hop instead."},
+      {"endpoint": "/api/staff/bookings/export", "issue": "No CSV-injection escaping: guest names starting with = + - @ will run as formulas in Excel."},
+      {"endpoint": "backend logs", "issue": "httpx INFO log prints the full Twilio URL including Account SID on every send; set httpx logger to WARNING."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Settings tier editor", "issue": "Label 'Seats (N booked)' is computed as capacity - available using the edited capacity, so while editing it shows wrong booked count (e.g. 2 booked shows 'Seats (0 booked)' after typing 2). Compute booked from seats.filter(taken) instead.", "selector": "[data-testid=tier-editor-classic]", "priority": "LOW"},
+      {"component": "Settings price/capacity inputs", "issue": "Number(t.price) on an empty field saves 0 silently (free seats). Validate non-empty before save.", "selector": "[data-testid^=tier-][data-testid$=-price]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Staff bookings table", "issues": ["'Not arrived' pill uses green (same family as Sent/Confirmed); a neutral color would read better"]},
+      {"screen": "Scanner mobile 390px", "issues": ["'Check in' button text wraps onto two lines next to manual input; add whitespace-nowrap"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_water_show_api.py", "/app/backend/tests/twilio_diag.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "HIGH: Twilio Account SID saved in backend/.env is wrong (66 chars, Twilio 401/20003). Ask user to re-enter the correct SID (34 chars, starts with AC), restart backend, then run `python /app/backend/tests/twilio_diag.py` (no SMS sent, no secrets printed) - expect status 200",
+    "Block payment/undo-checkin on cancelled bookings in backend",
+    "Fix 'Seats (N booked)' label in Settings and guard empty price/capacity",
+    "Optional: CSV formula escaping, X-Forwarded-For handling, quieter httpx logging"
+  ],
+  "critical_code_review_comments": [
+    "Seat locking via unique seat_id index + insert_many with rollback is correct; 409 path verified",
+    "Email templates: all href/src absolute https on app domain, no form/input, footer names app - OK. Recipients/subject/html only server-side - OK",
+    "Background tasks kept in _bg_tasks set - OK; messages logged per channel incl. admin_alert - OK",
+    "update_event capacity check and new bookings are not atomic (rare race) - acceptable for this size"
+  ],
+  "updated_files": ["/app/backend/tests/test_water_show_api.py", "/app/backend/tests/__init__.py", "/app/backend/tests/twilio_diag.py"],
+  "success_rate": {"backend": "93% (14/15; the 1 failure is the Twilio credential issue)", "frontend": "100% of tested flows (SMS shows Failed correctly due to Twilio key)"},
+  "test_credentials": "Staff password from /app/memory/test_credentials.md works",
+  "seed_data_creation": "Created 3 bookings: NWS-FT7MQY (C4, TEST_Api Guest, delivered@resend.dev), NWS-52PJQA (C3, TEST_UI Guest, test@example.com), NWS-LW7E6S (C2, TEST_Race, test@example.com). All CANCELLED via staff portal/API; all seats freed (taken seats = []). Records remain as cancelled (no delete endpoint). Event settings restored to original (title, prices 2500/1500/500, capacity 3/3/4, sms_provider twilio). Note: 3 admin alert emails went to fardaan.tareen@gmail.com (by design).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with -n 0: `REACT_APP_BACKEND_URL=... pytest /app/backend/tests/test_water_show_api.py -n 0`. It books seat C4 and cancels it at the end. Booking rate limit is 5/10min per IP, email ~10/10min. Playwright .fill() on number inputs in Settings did not update React state once - use click + Ctrl+A + press_sequentially. Headless browser has a fake camera so camera starts (no error shown); camera-error path not exercised. After SID fix, test_messages_logged should pass (SMS to fake 9000000001 may still be 'failed' but not 'rejected the credentials').",
+  "rca of the issue": "SMS failure: Twilio API GET /Accounts/{sid}.json returns 401 code 20003 'invalid username' -> Account SID wrong. Diagnostic shows SID length 66 (expected 34), starts with AC, no whitespace. Mitigation: user re-enters correct TWILIO_ACCOUNT_SID; no code change needed."
+}

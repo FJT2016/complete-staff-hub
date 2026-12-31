@@ -36,6 +36,7 @@ client = AsyncIOMotorClient(os.environ['MONGO_URL'])
 db = client[os.environ['DB_NAME']]
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 EVENT_ID = "new-years-water-show"
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -519,10 +520,12 @@ async def export_bookings(_: dict = Depends(require_staff)):
                              headers={"Content-Disposition": 'attachment; filename="water-show-bookings.csv"'})
 
 
-async def _booking_or_404(booking_id: str) -> dict:
+async def _booking_or_404(booking_id: str, active: bool = False) -> dict:
     b = await db.bookings.find_one({"id": booking_id}, {"_id": 0})
     if not b:
         raise HTTPException(404, "Booking not found")
+    if active and b["status"] != "confirmed":
+        raise HTTPException(400, "This booking is cancelled")
     return b
 
 
@@ -543,7 +546,7 @@ async def resend(booking_id: str, data: ResendIn, _: dict = Depends(require_staf
 
 @api.post("/staff/bookings/{booking_id}/payment")
 async def set_payment(booking_id: str, data: PaymentIn, _: dict = Depends(require_staff)):
-    await _booking_or_404(booking_id)
+    await _booking_or_404(booking_id, active=True)
     upd = ({"payment_status": "paid", "payment_method": data.method or "cash", "paid_at": now_iso()} if data.paid
            else {"payment_status": "pending", "payment_method": None, "paid_at": None})
     return await db.bookings.find_one_and_update({"id": booking_id}, {"$set": upd}, projection={"_id": 0},
@@ -561,7 +564,7 @@ async def cancel_booking(booking_id: str, _: dict = Depends(require_staff)):
 
 @api.post("/staff/bookings/{booking_id}/undo-checkin")
 async def undo_checkin(booking_id: str, _: dict = Depends(require_staff)):
-    await _booking_or_404(booking_id)
+    await _booking_or_404(booking_id, active=True)
     return await db.bookings.find_one_and_update({"id": booking_id}, {"$set": {"checked_in_at": None}},
                                                  projection={"_id": 0}, return_document=ReturnDocument.AFTER)
 
