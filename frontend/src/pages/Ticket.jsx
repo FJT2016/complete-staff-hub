@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
-import { CheckCircle2, Loader2, MapPin, CalendarDays } from "lucide-react";
-import { api, inr } from "../lib/api";
+import { CheckCircle2, Loader2, MapPin, CalendarDays, Download } from "lucide-react";
+import { api, inr, API } from "../lib/api";
 import { StatusPill } from "../components/StatusPill";
 
 const Pass = ({ b, ev, token }) => (
@@ -68,6 +68,14 @@ export default function Ticket() {
           </div>
         )}
         <div className="rise" style={{ animationDelay: "80ms" }}><Pass b={data.booking} ev={data.event} token={token} /></div>
+        <a
+          href={`${API}/tickets/${token}/pdf`}
+          download
+          data-testid="ticket-download-pdf-button"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-sky-700 text-sm font-semibold text-white transition-colors hover:bg-sky-800"
+        >
+          <Download className="h-4 w-4" /> Download PDF ticket
+        </a>
         <p className="text-center text-sm text-slate-600">{data.event.payment_note} Show the QR code at the gate.</p>
         <div className="flex justify-center gap-4 text-sm">
           <a href={data.event.maps_url} target="_blank" rel="noreferrer" className="text-sky-700 hover:underline" data-testid="ticket-maps-link">Directions</a>

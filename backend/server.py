@@ -31,6 +31,7 @@ load_dotenv(ROOT_DIR / '.env')
 
 from emailer import EMAIL_FROM_NAME, send_email  # noqa: E402
 from sms import SmsError, provider_status, send_msg91, send_twilio  # noqa: E402
+from ticket_pdf import ticket_pdf  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ['MONGO_URL'])
 db = client[os.environ['DB_NAME']]
@@ -276,6 +277,7 @@ def ticket_email_html(b: dict, ev: dict) -> str:
         f'<p style="margin:8px 0 0;font-size:14px;color:#475569">Venue: {escape(ev["venue"])}</p>'
         f'<p style="margin:20px 0 0"><a href="{url}" style="background:#0369a1;color:#ffffff;padding:12px 20px;'
         f'border-radius:8px;text-decoration:none;display:inline-block">Open your ticket</a></p>'
+        f'<p style="margin:12px 0 0"><a href="{public_url()}/api/tickets/{b["token"]}/pdf" style="color:#0369a1">Download PDF ticket</a></p>'
         f'<p style="margin:16px 0 0;font-size:13px;color:#475569">Show the QR code at the gate.</p>'
         f'</td></tr>'
         f'<tr><td style="padding:16px 24px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0">'
@@ -436,6 +438,17 @@ async def ticket_qr(token: str):
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return Response(buf.getvalue(), media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+
+@api.get("/tickets/{token}/pdf")
+async def ticket_pdf_download(token: str):
+    b = await db.bookings.find_one({"token": token}, {"_id": 0})
+    if not b:
+        raise HTTPException(404, "Ticket not found")
+    ev = await get_event()
+    pdf = await asyncio.to_thread(ticket_pdf, b, ev, f"{public_url()}/ticket/{token}")
+    return Response(pdf, media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="water-show-ticket-{b["code"]}.pdf"'})
 
 
 # ---------- Staff ----------
