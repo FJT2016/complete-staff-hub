@@ -1,0 +1,205 @@
+{
+  "name": "Mysore Water Show Ticketing & Staff Portal",
+  "description": "Live event booking and gate scanner system; event staff on phone/tablet and attendees on mobile/desktop",
+  "build_now": "Complete the booking-to-gate workflow: clone the landing and seat booking pages with post-show payment note, provide instant QR ticket confirmation with simulated email and SMS dispatch, and build the staff portal with gate QR scanner (camera + manual code entry) and booking management.",
+  "tokens": {
+    "colors": {
+      "primary": "#0369a1",
+      "on-primary": "#ffffff",
+      "primary-container": "#f0f9ff",
+      "on-primary-container": "#075985",
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "surface-container": "#f1f5f9",
+      "on-surface": "#0f172a",
+      "on-surface-variant": "#475569",
+      "outline": "#64748b",
+      "outline-variant": "#e2e8f0",
+      "error": "#b91c1c",
+      "on-error": "#ffffff",
+      "error-container": "#fef2f2",
+      "on-error-container": "#991b1b",
+      "success-container": "#f0fdf4",
+      "on-success-container": "#166534",
+      "warning-container": "#fffbeb",
+      "on-warning-container": "#92400e",
+      "info-container": "#f0f9ff",
+      "on-info-container": "#075985",
+      "chart-1": "#0369a1",
+      "chart-2": "#0284c7",
+      "chart-3": "#0d9488",
+      "chart-4": "#6366f1"
+    },
+    "typography": {
+      "headline-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "24px",
+        "fontWeight": 600,
+        "lineHeight": 1.25
+      },
+      "headline-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "18px",
+        "fontWeight": 600,
+        "lineHeight": 1.35
+      },
+      "body-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.5
+      },
+      "label-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "label-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "12px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "number-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "28px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "fontFeature": "tnum"
+      },
+      "body-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "16px",
+        "fontWeight": 400,
+        "lineHeight": 1.6
+      },
+      "display-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "40px",
+        "fontWeight": 600,
+        "lineHeight": 1.15
+      }
+    },
+    "rounded": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "full": "9999px"
+    },
+    "spacing": {
+      "base": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "control": "36px",
+      "row": "44px",
+      "content-max": "1280px"
+    },
+    "components": {
+      "button-primary": {
+        "backgroundColor": "{colors.primary}",
+        "textColor": "{colors.on-primary}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "button-secondary": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "input": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "nav-item-active": {
+        "backgroundColor": "{colors.primary-container}",
+        "textColor": "{colors.on-primary-container}",
+        "rounded": "{rounded.md}"
+      },
+      "table-header": {
+        "backgroundColor": "{colors.surface-container}",
+        "textColor": "{colors.on-surface-variant}",
+        "height": "40px"
+      },
+      "table-row": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "height": "{spacing.row}"
+      },
+      "badge-status": {
+        "backgroundColor": "{colors.success-container}",
+        "textColor": "{colors.on-success-container}",
+        "rounded": "{rounded.full}"
+      }
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: event ticketing and gate management; sub-category: live water fountain show.",
+      "Users and usage: public guests booking seats on mobile or desktop; gate marshals on phones scanning entry QR codes outdoors; box-office staff managing attendee manifests and post-show cash/UPI collection.",
+      "What suits it: high-contrast touch-friendly camera scanner with full-screen pass/fail cards for gate staff; dense manifest tables with instant search for box office; reassuring step-by-step seat picker with clear post-show payment notice for attendees.",
+      "Concept: nocturnal fountain illumination and perforated gate pass. Brand moment: deep midnight hero banner with vivid cyan aquatic lighting, clear venue address, and realistic digital boarding pass.",
+      "User choices: clone https://my-new-app-00.onhercules.app/ content (VIP INR 2,500, Premium INR 1,500, Classic INR 500, pay after show, Mysore venue), add staff portal, live QR ticket scanner, and simulated email + SMS ticket dispatch.",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Deep aquatic azure (#0369a1) inspired by illuminated fountain water jets against midnight sky, with crisp slate greys (#f8fafc to #0f172a).",
+      "The primary marks the main action, the selected item, links and focus; everything else stays neutral.",
+      "Statuses: confirmed mapped to success, checked-in mapped to info, pending-payment mapped to warning, cancelled/invalid mapped to error. Each shows its word in a pill of its container colour with on-container text or beside a dot, the same colour everywhere."
+    ],
+    "typography": [
+      "Plus Jakarta Sans from Google Fonts at 400, 500 and 600 for all screens: crisp contemporary sans-serif with excellent legibility on mobile scanners and high numerical clarity.",
+      "Labels 12px in on-surface-variant, the smallest size used. Amounts (INR), counts, times and prices in tabular figures, upright and right-aligned in tables; ticket reference codes (e.g. NWS-8429) left-aligned. Sentence case."
+    ],
+    "layout": [
+      "Navigation: public site has top brand bar with 'Book Seat' and 'Staff Portal' link; staff area features top sub-nav (Dashboard, Bookings Manifest, Scanner, Event Settings, Messages Log).",
+      "Content up to 1280px with 24px gutters; each page header has its title on the left and its main button on the right; 4px spacing grid, 44px table rows, 16px card padding.",
+      "Breakpoints: desktop from 1024px; tablet 768 to 1023px; phone below 768px with single-column layouts, camera scanner pinned with large action button, touch targets minimum 44px, and sticky booking bar."
+    ],
+    "elevation_and_depth": [
+      "Flat: cards and tables have a 1px outline-variant border; one soft shadow only for menus, popovers, ticket modals, and camera viewfinder overlays."
+    ],
+    "shapes": [
+      "8px corners on buttons, inputs and cards; 12px on dialogs and ticket cards; fully round for pills and avatars."
+    ],
+    "components": [
+      "States: hover tints the surface, focus shows a 2px primary ring, disabled is dimmed, and a working button shows a spinner.",
+      "Names show in full and wrap to two lines; ticket IDs, seat numbers, phone numbers and amounts stay on one line in a column wide enough for them.",
+      "Tables: numbers and their header share one right edge; the header row spans the table and stays visible while scrolling; 1px row dividers; most urgent first.",
+      "Status pills fit their word on one line rather than a fixed width.",
+      "Inputs have a visible label above; search fields leave room for their icon; errors sit under the field and keep what was typed.",
+      "Filter bars hold search and up to two controls in one row; other filters sit in a Filters panel with removable chips.",
+      "Key numbers: one bordered row, label above the value, no icon circles or sparklines.",
+      "Charts: bars from zero, one series in the primary, up to six labels, none overlapping.",
+      "Icons from one line-icon set; on work screens, images only from the user or water show hero. Motion: 150ms colour and opacity changes on hover and focus; nothing moves on its own.",
+      "Signature: 1. Perforated digital admission pass with dynamic scannable QR code, barcode, tier tag, and guest details; 2. Gate Scanner Viewfinder with sound/vibration cue, instant green 'Admitted' / red 'Already Used' / yellow 'Invalid' banner, and one-tap guest check-in override; 3. Simulated Outbox Viewer demonstrating real-time SMS and formatted HTML email delivery to attendee with resend triggers."
+    ],
+    "dos_and_donts": [
+      "Do: emphasize 'Pay after the show' clearly in booking flow and ticket pass so guests aren't confused about payment gates; provide manual ticket code entry in scanner for damaged screens; keep CSV export and quick resend actions in bookings list.",
+      "Don't: require credit card entry or payment gateway mockup since business model is strictly post-show settlement; don't use small illegible ticket barcodes; don't hide staff login shortcut."
+    ]
+  },
+  "screens": [
+    "In build order; screen 1 is what the main user sees after signing in.",
+    "1. `/staff` Staff Dashboard: event supervisor; answers \"How many seats are booked, how many guests checked in per tier, and what is our expected post-show collection?\"; key metric tiles (Total Bookings, Seats Reserved, Check-in Rate %, Expected Collection in INR), tier breakdown progress, recent gate entries; main action 'Open Ticket Scanner'.",
+    "2. `/staff/scanner` Gate QR Scanner: gate marshals; answers \"Is this attendee ticket valid, for which tier, and have they already entered?\"; live camera viewport (or file upload fallback), manual code entry bar, instant full-width result card with guest name, seat tier, seat numbers, check-in timestamp; main action 'Verify & Check In'.",
+    "3. `/staff/bookings` Bookings Manifest: box-office staff; answers \"Who has booked, who has paid, and who needs their ticket resent?\"; search by name/phone/code, tier filter, status filter, check-in status toggle, resend SMS/Email button, export CSV; main action 'New Manual Booking'.",
+    "4. `/staff/settings` Event & Tier Settings: event director; answers \"What are the current tier seat capacities, pricing, and show timings?\"; editable form for event date/time, VIP/Premium/Classic prices, seat limits per tier, and venue note; main action 'Save Settings'.",
+    "5. `/staff/notifications` Outbound Communications: customer support; answers \"Which confirmation emails and SMS messages were dispatched, and did any fail?\"; filterable message log showing recipient, channel (Email/SMS), timestamp, and payload preview; main action 'Resend All Pending'.",
+    "6. `/staff/login` Staff Gate Sign-in: staff; answers \"Are you authorized to access Mysore Water Show gate control?\"; secure PIN/password login panel with quick-access preset for demonstration."
+  ],
+  "first_run": [
+    "Demo data: 18 realistic Mysore bookings totaling 42 seats across VIP (INR 2,500), Premium (INR 1,500), and Classic (INR 500) tiers; 12 confirmed, 5 already checked-in at the gate, 1 cancelled; preloaded simulated SMS & Email outbox messages with real preview logs.",
+    "The sign-in page shows the brand moment and password form with 'Demo Quick Sign-in' button."
+  ],
+  "customer_pages": [
+    "Public Landing (`/`): cloned hero with high-res water fountain night show image (https://images.unsplash.com/photo-1622063185376-3b0c5592a713?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHx3YXRlciUyMGZvdW50YWluJTIwbGlnaHQlMjBzaG93JTIwbmlnaHR8ZW58MHx8fHwxNzk4NzAyNjY4fDA&ixlib=rb-4.1.0&q=85), event schedule '31 December 2026 21:00 IST – 1 January 2027 00:30 IST', venue details 'No. 114, B.M. Hospital Park, opposite Jayalakshmipuram 8th Main, Mysore 570012', tiered pricing cards with 'Book your seat' CTAs, and clear 'Pay after the show' notice.",
+    "Seat Selection & Booking Form (`/events/new-years-water-show`): interactive tiered seat map (Show Area water stage with VIP front rows, Premium middle rows, Classic back rows), guest details form (Name, Email, WhatsApp/Phone, Seat Quantity), real-time pricing breakdown in INR, instant submit without payment gateway.",
+    "Ticket Confirmation & Digital Pass (`/tickets/:bookingId`): scannable ticket with QR code for gate check-in, booking reference, downloadable/printable boarding pass, SMS/Email dispatch simulator with instant 'View sent email' and 'View sent SMS' inspection drawers."
+  ]
+}
